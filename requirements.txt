@@ -1,0 +1,27 @@
+# Ambiente local equivalente ao Google Colab para as práticas de PLN
+# Base do Jupyter
+ipykernel
+ipywidgets
+tqdm
+
+# Ciência de dados (já vem no Colab)
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+scipy
+
+# Prática 1 — coleta e processamento do corpus
+requests
+beautifulsoup4
+langdetect
+pymupdf
+spacy
+wordcloud
+
+# PLN geral
+nltk
+gensim
+huggingface_hub
+safetensors

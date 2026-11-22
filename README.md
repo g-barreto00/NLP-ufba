@@ -16,6 +16,7 @@ O fio condutor das atividades é um corpus formado por artigos do **STIL** (*Sym
 |---|----------|------|--------|
 | 1 | [pratica1_corpus_stil.ipynb](pratica1_corpus_stil.ipynb) | Construção e análise de corpus | Coleta dos artigos do STIL, extração de texto e metadados, montagem do corpus em JSON, processamento com spaCy e estatísticas do corpus. |
 | 2 | [pratica2_ngramas.ipynb](pratica2_ngramas.ipynb) | Geração probabilística de textos | Modelos de unigramas, bigramas e trigramas, matrizes termo × termo, geração de textos de até 150 palavras e controle de n-gramas repetitivos. |
+| 3 | [pratica3.ipynb](pratica3.ipynb) | Word2vec | Treino de Word2vec (skip-gram) por idioma, vetores e termos mais similares, e soma/subtração de vetores comparando com modelos pré-treinados. |
 
 ### Prática 1 — Análise de Corpus dos Artigos do STIL
 
@@ -45,6 +46,19 @@ Usa o `corpus_processado.json` da Prática 1.
    - nos unigramas, só a repetição consecutiva é bloqueada;
    - o bloqueio é relaxado quando não resta nenhuma continuação possível.
 
+### Prática 3 — Word2vec
+
+Usa o `corpus_processado.json` da Prática 1. Português e inglês são tratados separadamente, com um modelo por idioma.
+
+1. **Pré-processamento:** tokens originais (não lemas, para manter "modelos"/"models"), em minúsculas, sem pontuação e números, divididos em sentenças.
+2. **Treino** com `gensim` (`sg=1`, skip-gram; 100 dimensões; janela 5; 50 épocas).
+3. **Substantivo e verbo mais frequentes**, contados a partir das tags POS do spaCy.
+4. **Questão 1:** vetores de *modelos*, *linguagem* e do substantivo e verbo mais frequentes (*models*, *language* etc. no inglês).
+5. **Questão 2:** termos mais similares a cada um (similaridade de cosseno).
+6. **Questão 3:** soma e subtração de vetores (*modelos ± linguagem*), comparando o modelo treinado com os artigos e um Word2vec pré-treinado:
+   - português: [NILC Word2vec skip-gram 100d](https://huggingface.co/nilc-nlp/word2vec-skip-gram-100d) (Hartmann et al., STIL 2017);
+   - inglês: Google News Word2vec 300d (`gensim.downloader`).
+
 ## Como executar
 
 Os notebooks foram feitos para o **Google Colab** e usam o Google Drive para guardar os dados entre as práticas.
@@ -62,6 +76,20 @@ MyDrive/STIL_artigos/
 
 > A Prática 2 depende do `corpus_processado.json`. Rode a Prática 1 antes, ou coloque o arquivo nesse caminho do Drive.
 
+### Execução local (Prática 3)
+
+A Prática 3 roda localmente (VS Code / Jupyter), lendo o corpus de `dados/STIL_artigos/corpus_processado.json`. A pasta `dados/` não é versionada.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Na primeira execução, os Word2vec pré-treinados são baixados (~370 MB do NILC e ~1,6 GB do Google News) e ficam em cache.
+
+> No macOS, com o Python instalado pelo python.org, rode `Install Certificates.command` (na pasta do Python em `/Applications`) se os downloads falharem com `CERTIFICATE_VERIFY_FAILED`.
+
 ### Principais dependências
 
 As células do próprio notebook instalam o que for necessário (`!pip install`):
@@ -71,14 +99,20 @@ As células do próprio notebook instalam o que for necessário (`!pip install`)
 - `langdetect`: detecção de idioma
 - `spacy` + `pt_core_news_lg`, `en_core_web_lg`: processamento linguístico
 - `pandas`, `matplotlib`, `wordcloud`: tabelas e visualizações
+- `gensim`, `huggingface_hub`, `safetensors`: Word2vec e modelos pré-treinados (Prática 3)
+
+A lista completa para execução local está em [requirements.txt](requirements.txt).
 
 ## Estrutura do repositório
 
 ```
 .
 ├── README.md                  # este arquivo
+├── .gitignore
 ├── pratica1_corpus_stil.ipynb # Prática 1 — Análise de corpus do STIL
-└── pratica2_ngramas.ipynb     # Prática 2 — Geração probabilística de textos
+├── pratica2_ngramas.ipynb     # Prática 2 — Geração probabilística de textos
+├── pratica3.ipynb             # Prática 3 — Word2vec
+└── requirements.txt           # dependências para execução local
 ```
 
 Novas práticas entram como novos notebooks, com uma linha a mais na tabela da seção [Práticas](#práticas).
