@@ -18,7 +18,7 @@ O fio condutor das atividades é um corpus formado por artigos do **STIL** (*Sym
 | 1 | [pratica1_corpus_stil.ipynb](pratica1_corpus_stil.ipynb) | Construção e análise de corpus | Coleta dos artigos do STIL, extração de texto e metadados, montagem do corpus em JSON, processamento com spaCy e estatísticas do corpus. |
 | 2 | [pratica2_ngramas.ipynb](pratica2_ngramas.ipynb) | Geração probabilística de textos | Modelos de unigramas, bigramas e trigramas, matrizes termo × termo, geração de textos de até 150 palavras e controle de n-gramas repetitivos. |
 | 3 | [pratica3.ipynb](pratica3.ipynb) | Word2vec | Treino de Word2vec (skip-gram) por idioma, vetores e termos mais similares, e soma/subtração de vetores comparando com modelos pré-treinados. |
-| 4 | [exercicio4_final_1.ipynb](exercicio4_final_1.ipynb) | Encoder: BERT (BERTimbau) | *Fine-tuning* do BERTimbau nos artigos em português, vetores contextuais e termos mais similares, e classificação de estilo de escrita (Acadêmico, Narrativo, Descritivo). |
+| 4 | [pratica4.ipynb](pratica4.ipynb) | Encoder: BERT (BERTimbau) | *Fine-tuning* do BERTimbau nos artigos em português, vetores contextuais e termos mais similares, e classificação de estilo de escrita (Acadêmico, Narrativo, Descritivo). |
 
 ### Prática 1 — Análise de Corpus dos Artigos do STIL
 
@@ -126,7 +126,7 @@ A lista completa para execução local está em [requirements.txt](requirements.
 ├── pratica1_corpus_stil.ipynb # Prática 1 — Análise de corpus do STIL
 ├── pratica2_ngramas.ipynb     # Prática 2 — Geração probabilística de textos
 ├── pratica3.ipynb             # Prática 3 — Word2vec
-├── exercicio4_final_1.ipynb   # Prática 4 — BERT (BERTimbau)
+├── pratica4.ipynb             # Prática 4 — BERT (BERTimbau)
 └── requirements.txt           # dependências para execução local
 ```
 
