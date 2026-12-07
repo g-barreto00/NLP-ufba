@@ -17,8 +17,9 @@ O fio condutor das atividades é um corpus formado por artigos do **STIL** (*Sym
 |---|----------|------|--------|
 | 1 | [pratica1_corpus_stil.ipynb](pratica1_corpus_stil.ipynb) | Construção e análise de corpus | Coleta dos artigos do STIL, extração de texto e metadados, montagem do corpus em JSON, processamento com spaCy e estatísticas do corpus. |
 | 2 | [pratica2_ngramas.ipynb](pratica2_ngramas.ipynb) | Geração probabilística de textos | Modelos de unigramas, bigramas e trigramas, matrizes termo × termo, geração de textos de até 150 palavras e controle de n-gramas repetitivos. |
-| 3 | [pratica3.ipynb](pratica3.ipynb) | Word2vec | Treino de Word2vec (skip-gram) por idioma, vetores e termos mais similares, e soma/subtração de vetores comparando com modelos pré-treinados. |
-| 4 | [pratica4.ipynb](pratica4.ipynb) | Encoder: BERT (BERTimbau) | *Fine-tuning* do BERTimbau nos artigos em português, vetores contextuais e termos mais similares, e classificação de estilo de escrita (Acadêmico, Narrativo, Descritivo). |
+| 3 | [pratica3_word2vec.ipynb](pratica3_word2vec.ipynb) | Word2vec | Treino de Word2vec (skip-gram) por idioma, vetores e termos mais similares, e soma/subtração de vetores comparando com modelos pré-treinados. |
+| 4 | [pratica4_bert.ipynb](pratica4_bert.ipynb) | Encoder: BERT (BERTimbau) | *Fine-tuning* do BERTimbau nos artigos em português, vetores contextuais e termos mais similares, e classificação de estilo de escrita (Acadêmico, Narrativo, Descritivo). |
+| 5 | [pratica5_qwen.ipynb](pratica5_qwen.ipynb) | Decoder: Qwen com Ollama | *Fine-tuning* do Qwen1.5-1.8B-Chat com LoRA para a mesma classificação de estilo da Prática 4, execução no Ollama e comparação com o BERTimbau. |
 
 ### Prática 1 — Análise de Corpus dos Artigos do STIL
 
@@ -73,6 +74,16 @@ Usa o `corpus_processado.json` da Prática 1, apenas os artigos em português. F
    - classificador treinado a partir do BERTimbau ajustado e comparado com as regras;
    - classificação de frases novas e das sentenças que as regras não rotularam.
 
+### Prática 5 — Decoder: fine-tuning do Qwen com Ollama
+
+Mesma tarefa de classificação de estilo da Prática 4 (Acadêmico, Narrativo, Descritivo), agora com um modelo generativo. Feita para o Colab com **GPU T4**.
+
+1. **Modelo:** [Qwen1.5-1.8B-Chat](https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat) (`qwen:1.8b` no Ollama), seguindo o link do enunciado.
+2. **Linha de base (zero-shot):** o modelo original roda no Ollama e classifica as frases só com as definições dos estilos no prompt.
+3. **Fine-tuning com LoRA** (`transformers` + `peft`): a perda é calculada só sobre a resposta, para o modelo aprender a responder o estilo.
+4. **Importação no Ollama:** o modelo ajustado é importado com `ollama create`, quantizado em 8 bits (direto dos safetensors ou convertido para GGUF).
+5. **Avaliação e comparação** com o BERTimbau e as regras da Prática 4, nos mesmos conjuntos de teste e de referência, e classificação de frases novas.
+
 ## Como executar
 
 Os notebooks foram feitos para o **Google Colab** e usam o Google Drive para guardar os dados entre as práticas.
@@ -114,6 +125,8 @@ As células do próprio notebook instalam o que for necessário (`!pip install`)
 - `spacy` + `pt_core_news_lg`, `en_core_web_lg`: processamento linguístico
 - `pandas`, `matplotlib`, `wordcloud`: tabelas e visualizações
 - `gensim`, `huggingface_hub`, `safetensors`: Word2vec e modelos pré-treinados (Prática 3)
+- `transformers`, `torch`: BERTimbau e Qwen (Práticas 4 e 5)
+- `peft` + Ollama: fine-tuning com LoRA e execução do modelo ajustado (Prática 5)
 
 A lista completa para execução local está em [requirements.txt](requirements.txt).
 
@@ -125,8 +138,9 @@ A lista completa para execução local está em [requirements.txt](requirements.
 ├── .gitignore
 ├── pratica1_corpus_stil.ipynb # Prática 1 — Análise de corpus do STIL
 ├── pratica2_ngramas.ipynb     # Prática 2 — Geração probabilística de textos
-├── pratica3.ipynb             # Prática 3 — Word2vec
-├── pratica4.ipynb             # Prática 4 — BERT (BERTimbau)
+├── pratica3_word2vec.ipynb    # Prática 3 — Word2vec
+├── pratica4_bert.ipynb        # Prática 4 — Encoder: BERT (BERTimbau)
+├── pratica5_qwen.ipynb        # Prática 5 — Decoder: Qwen com Ollama
 └── requirements.txt           # dependências para execução local
 ```
 
