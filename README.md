@@ -8,6 +8,7 @@ O fio condutor das atividades é um corpus formado por artigos do **STIL** (*Sym
 
 - Carlos Henrique Oliveira Freitas
 - Elen Greice Melo Amorim Fernandes
+- Gabriel Benjamin Lemos
 - Gabriel Batista Barreto
 
 ## Práticas
@@ -17,6 +18,7 @@ O fio condutor das atividades é um corpus formado por artigos do **STIL** (*Sym
 | 1 | [pratica1_corpus_stil.ipynb](pratica1_corpus_stil.ipynb) | Construção e análise de corpus | Coleta dos artigos do STIL, extração de texto e metadados, montagem do corpus em JSON, processamento com spaCy e estatísticas do corpus. |
 | 2 | [pratica2_ngramas.ipynb](pratica2_ngramas.ipynb) | Geração probabilística de textos | Modelos de unigramas, bigramas e trigramas, matrizes termo × termo, geração de textos de até 150 palavras e controle de n-gramas repetitivos. |
 | 3 | [pratica3.ipynb](pratica3.ipynb) | Word2vec | Treino de Word2vec (skip-gram) por idioma, vetores e termos mais similares, e soma/subtração de vetores comparando com modelos pré-treinados. |
+| 4 | [exercicio4_final_1.ipynb](exercicio4_final_1.ipynb) | Encoder: BERT (BERTimbau) | *Fine-tuning* do BERTimbau nos artigos em português, vetores contextuais e termos mais similares, e classificação de estilo de escrita (Acadêmico, Narrativo, Descritivo). |
 
 ### Prática 1 — Análise de Corpus dos Artigos do STIL
 
@@ -58,6 +60,18 @@ Usa o `corpus_processado.json` da Prática 1. Português e inglês são tratados
 6. **Questão 3:** soma e subtração de vetores (*modelos ± linguagem*), comparando o modelo treinado com os artigos e um Word2vec pré-treinado:
    - português: [NILC Word2vec skip-gram 100d](https://huggingface.co/nilc-nlp/word2vec-skip-gram-100d) (Hartmann et al., STIL 2017);
    - inglês: Google News Word2vec 300d (`gensim.downloader`).
+
+### Prática 4 — Encoder: BERT (BERTimbau)
+
+Usa o `corpus_processado.json` da Prática 1, apenas os artigos em português. Feita para o Colab com **GPU T4** (na CPU também roda, mas os treinos ficam bem mais lentos).
+
+1. **Fine-tuning** do [BERTimbau Base](https://huggingface.co/neuralmind/bert-base-portuguese-cased) com *Masked Language Modeling* nos textos dos artigos, comparando a perplexidade antes e depois do ajuste.
+2. **Questão 1:** vetores contextuais de *modelos*, *linguagem* e do substantivo e verbo mais frequentes, obtidos pela média das ocorrências no corpus (4 últimas camadas, 768 dimensões).
+3. **Questão 2:** termos mais similares por similaridade de cosseno, com os vetores centralizados para reduzir a anisotropia do BERT.
+4. **Questão 3:** classificação de **estilo de escrita** por sentença (Acadêmico, Narrativo, Descritivo):
+   - rótulos gerados automaticamente por regras e avaliados contra 120 sentenças rotuladas manualmente;
+   - classificador treinado a partir do BERTimbau ajustado e comparado com as regras;
+   - classificação de frases novas e das sentenças que as regras não rotularam.
 
 ## Como executar
 
@@ -112,6 +126,7 @@ A lista completa para execução local está em [requirements.txt](requirements.
 ├── pratica1_corpus_stil.ipynb # Prática 1 — Análise de corpus do STIL
 ├── pratica2_ngramas.ipynb     # Prática 2 — Geração probabilística de textos
 ├── pratica3.ipynb             # Prática 3 — Word2vec
+├── exercicio4_final_1.ipynb   # Prática 4 — BERT (BERTimbau)
 └── requirements.txt           # dependências para execução local
 ```
 
